@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheikh Mosheul Akbar</title>
+<meta name="description" content="Sheikh Mosheul Akbar builds software that shows its work: real-time bug finding on QNX, satellite fire and kiln mapping, and AI agents with hard safety limits.">
+<meta property="og:title" content="Sheikh Mosheul Akbar">
+<meta property="og:description" content="Software that shows its work: QNX trace analysis, satellite imagery, guarded AI agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sheikh2583.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317222D'/%3E%3Crect x='5' y='9' width='14' height='3' rx='1.5' fill='%232D5BD0'/%3E%3Crect x='11' y='15' width='16' height='3' rx='1.5' fill='%23EEF2F4'/%3E%3Crect x='8' y='21' width='10' height='3' rx='1.5' fill='%232D5BD0'/%3E%3Ccircle cx='23' cy='22.5' r='2.5' fill='%23E0512B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#EEF2F4;
+  --paper:#F8FAFB;
+  --ink:#17222D;
+  --slate:#5B6B7A;
+  --rule:#CDD6DD;
+  --trace:#2D5BD0;
+  --trace-soft:#D7E1F7;
+  --fire:#E0512B;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Source Serif 4", Georgia, serif;
+  --measure:38rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.125rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--trace);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--trace);outline-offset:3px;border-radius:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+p{margin:0 0 1em;max-width:var(--measure)}
+
+/* ---------- header ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;font-family:var(--display);font-size:.95rem}
+.top nav{display:flex;gap:1.5rem}
+.top a{color:var(--ink);text-decoration:none}
+.top a:hover{color:var(--trace)}
+.handle{font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{padding:4rem 0 2rem}
+.hero h1{font-size:clamp(3rem,8.5vw,7rem);font-variation-settings:"wdth" 78;font-weight:800;letter-spacing:-.035em;line-height:.92;max-width:15ch}
+.lede{font-size:clamp(1.2rem,2.2vw,1.45rem);line-height:1.5;margin-top:2rem;max-width:34rem}
+
+/* ---------- trace ---------- */
+.trace{margin:3.5rem 0 1rem;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:1.5rem 1.5rem 1rem}
+.trace-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.trace-head h2{font-size:1.15rem;font-weight:600;letter-spacing:0}
+.legend{display:flex;gap:1.25rem;font-family:var(--display);font-size:.85rem;color:var(--slate)}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.legend i{display:inline-block}
+.lg-bar{width:22px;height:6px;border-radius:3px;background:var(--trace)}
+.lg-live{width:10px;height:10px;transform:rotate(45deg);background:var(--fire)}
+.axis,.lane{display:grid;grid-template-columns:11rem 1fr;align-items:center}
+.axis{font-family:var(--display);font-size:.78rem;color:var(--slate);height:1.5rem}
+.axis .track{position:relative;height:100%}
+.axis .m{position:absolute;top:0;transform:translateX(-50%)}
+.lanes{position:relative}
+.lane{height:2.35rem;text-decoration:none;color:var(--ink);border-radius:6px}
+.lane .name{font-family:var(--display);font-size:.95rem;font-weight:500;padding-left:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .track{position:relative;height:100%}
+.grid{position:absolute;inset:0 0 0 11rem;pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--rule)}
+.bar{position:absolute;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:var(--trace);min-width:8px;transition:height .15s, margin .15s}
+.bar::before,.bar::after{content:"";position:absolute;top:-5px;width:2px;height:18px;background:var(--trace);border-radius:1px}
+.bar::before{left:0}.bar::after{right:0}
+.live{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--fire);transform:rotate(45deg)}
+.lane:hover,.lane:focus-visible{background:var(--trace-soft)}
+.lane:hover .bar,.lane:focus-visible .bar{height:12px;margin-top:-6px}
+.trace-note{font-size:.9rem;color:var(--slate);margin:.75rem 0 0}
+
+/* ---------- qualities ---------- */
+section{padding:5rem 0 1rem}
+.sec-title{font-size:clamp(2rem,4.5vw,3.1rem);max-width:18ch;margin-bottom:2.5rem}
+.quality{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1rem 3rem;padding:2rem 0;border-top:1px solid var(--rule)}
+.quality h3{font-size:1.6rem;font-weight:600;font-variation-settings:"wdth" 90}
+.quality p{margin:0}
+.quality .evidence{margin-top:.9rem;padding-left:1rem;border-left:3px solid var(--trace);font-style:italic;color:var(--slate);font-size:1.02rem}
+.evidence a{font-style:normal}
+
+/* ---------- projects ---------- */
+.project{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem 3.5rem;padding:3rem 0;border-top:1px solid var(--ink)}
+.project:last-of-type{border-bottom:1px solid var(--ink)}
+.project h3{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;font-variation-settings:"wdth" 82;letter-spacing:-.03em}
+.project .for{font-family:var(--display);color:var(--slate);font-size:1rem;margin:.6rem 0 1.25rem}
+.project .what{font-size:1.15rem}
+.facts{font-family:var(--display);font-size:.95rem;margin:0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.25rem;align-content:start}
+.facts dt{color:var(--slate)}
+.facts dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.btn{font-family:var(--display);font-weight:600;font-size:.95rem;text-decoration:none;padding:.55rem 1rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);display:inline-flex;align-items:center;gap:.5rem}
+.btn:hover{background:var(--ink);color:var(--mist)}
+.btn.demo{border-color:var(--fire);color:var(--ink)}
+.btn.demo::before{content:"";width:8px;height:8px;background:var(--fire);transform:rotate(45deg)}
+.btn.demo:hover{background:var(--fire);color:#fff}
+.btn.demo:hover::before{background:#fff}
+
+/* ---------- more ---------- */
+.more{list-style:none;margin:0;padding:0;columns:2 22rem;column-gap:3rem}
+.more li{break-inside:avoid;padding:1rem 0;border-top:1px solid var(--rule)}
+.more a{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.more a:hover{color:var(--trace);text-decoration:underline}
+.more p{margin:.2rem 0 0;font-size:1rem;color:var(--slate)}
+
+/* ---------- stack ---------- */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem 3rem}
+.stack h3{font-size:1.1rem;font-weight:600;margin-bottom:.5rem}
+.stack p{font-size:1rem;color:var(--slate);margin:0}
+
+/* ---------- contact ---------- */
+.contact{padding:6rem 0 3rem}
+.contact h2{font-size:clamp(2.4rem,6vw,4.5rem);font-variation-settings:"wdth" 80;font-weight:800;max-width:14ch}
+.contact p{margin-top:1.5rem;font-size:1.2rem}
+footer{padding:2rem 0 3rem;font-family:var(--display);font-size:.85rem;color:var(--slate);border-top:1px solid var(--rule)}
+
+/* ---------- load moment: the trace draws once ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .bar{transform-origin:left;animation:draw .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms + 150ms)}
+  .js .live{animation:pop .3s ease-out both;animation-delay:calc(var(--i) * 70ms + 900ms)}
+  @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes pop{from{opacity:0;transform:rotate(45deg) scale(.2)}to{opacity:1;transform:rotate(45deg) scale(1)}}
+}
+
+@media (max-width:760px){
+  .top nav{gap:1rem}
+  .hero{padding-top:2rem}
+  .axis,.lane{grid-template-columns:6.5rem 1fr}
+  .grid{left:6.5rem}
+  .lane .name{font-size:.8rem;padding-left:.25rem}
+  .axis .m:nth-child(even){display:none}
+  .trace{padding:1rem .75rem .75rem}
+  .quality,.project{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="handle" href="#">sheikh2583</a>
+    <nav aria-label="Sections">
+      <a href="#how">How I work</a>
+      <a href="#work">Work</a>
+      <a href="https://github.com/sheikh2583">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Sheikh Mosheul Akbar</h1>
+      <p class="lede">I'm a computer science student who builds software that shows its work. I've written tools that prove real-time bugs from QNX kernel traces, mapped fires and brick kilns from satellite data, and built an AI agent that isn't allowed to move money on its own.</p>
+
+      <figure class="trace" aria-labelledby="trace-title">
+        <div class="trace-head">
+          <h2 id="trace-title">What I built in 2026</h2>
+          <div class="legend" aria-hidden="true">
+            <span><i class="lg-bar"></i>active development</span>
+            <span><i class="lg-live"></i>live demo online</span>
+          </div>
+        </div>
+        <div class="axis" aria-hidden="true"><span></span><div class="track" id="months"></div></div>
+        <div class="lanes" id="lanes"><div class="grid" id="grid" aria-hidden="true"></div></div>
+        <figcaption class="trace-note">Each lane runs from a project's first commit to its last. Select one to read about it.</figcaption>
+      </figure>
+    </div>
+
+    <section id="how" aria-labelledby="how-title">
+      <h2 class="sec-title" id="how-title">How I work, with the receipts</h2>
+
+      <div class="quality">
+        <h3>I say what my software can't do</h3>
+        <div>
+          <p>Every serious README I write has a section on limits. A demo that hides its weak spots doesn't help a reviewer, and it won't help whoever runs the code next.</p>
+          <p class="evidence">TraceLens ships a learned "radar" model, and its README states plainly that the model did not transfer to memcached or NNG. The rules prove; the radar only suggests. <a href="https://github.com/sheikh2583/QNX-Global-Hackathon">See TraceLens</a></p>
+        </div>
+      </div>
+
+      <div class="quality">
+        <h3>I put hard limits around AI</h3>
+        <div>
+          <p>When a language model touches something that matters, such as money or enforcement, I let it propose and let tested code decide.</p>
+          <p class="evidence">In Chaser, the model drafts payment plans, but deterministic policy code decides what is allowed. Anything outside the owner's limits waits for human approval, and every decision is written to an audit log. <a href="https://github.com/sheikh2583/Paypal-AI-Hackathon">See Chaser</a></p>
+        </div>
+      </div>
+
+      <div class="quality">
+        <h3>I ship things you can open</h3>
+        <div>
+          <p>A project is done when someone else can run it. I write one-minute quickstarts, mock modes that need no credentials, and hosted demos.</p>
+          <p class="evidence">TraceLens, FireSense and Chaser are all live. TraceLens even includes a model of the QNX 8.0 scheduler, so you can try it without QNX hardware. <a href="#work">See the projects</a></p>
+        </div>
+      </div>
+
+      <div class="quality">
+        <h3>I go wherever the problem is</h3>
+        <div>
+          <p>I've worked from kernel event traces and <code>qcc</code> rebuilds up to satellite object detection, FastAPI services, Next.js dashboards, React Native apps and browser extensions.</p>
+          <p class="evidence">The eight projects on the timeline above use eight different stacks, across C, Python, TypeScript, Java and C++. Each stack was chosen to fit its problem.</p>
+        </div>
+      </div>
+
+      <div class="quality">
+        <h3>I build for problems close to home</h3>
+        <div>
+          <p>Brick-kiln pollution and crop-burning smoke affect millions of people in Bangladesh and the wider region. These are the problems I most want to work on.</p>
+          <p class="evidence">Dhoa ranks 2,150 kiln candidates across five districts. FireSense puts the MODIS and VIIRS fire records for Bangladesh and Punjab–Haryana–Delhi on one consistent scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 class="sec-title" id="work-title">Selected work</h2>
+
+      <article class="project" id="p-tracelens">
+        <div>
+          <h3>TraceLens</h3>
+          <p class="for">QNX Global Hackathon · real-time systems</p>
+          <p class="what">TraceLens reads a QNX Neutrino kernel trace and finds timing bugs with deterministic detectors: priority inversion, Send/Reply deadlocks, mutex contention and deadline misses. It then writes the QNX-specific fix, rebuilds the program with <code>qcc</code>, re-runs it on the target, and keeps the fix only if repeated traces show the bug is gone.</p>
+          <div class="links">
+            <a class="btn demo" href="https://qnx-global-hackathon.onrender.com/">Open the live demo</a>
+            <a class="btn" href="https://youtu.be/A_p-Z3ta4e4">Watch the video</a>
+            <a class="btn" href="https://github.com/sheikh2583/QNX-Global-Hackathon">Read the code</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Built with</dt><dd>Python 3.11 standard library, C, QNX 8.0</dd>
+          <dt>Proves</dt><dd>Bugs from real traces, fixes from re-traces</dd>
+          <dt>Runs on</dt><dd>A laptop, using a QNX scheduler model with 16 bug scenarios</dd>
+          <dt>Also</dt><dd><a href="https://devpost.com/software/tracelens-0mwszt">Devpost entry</a></dd>
+        </dl>
+      </article>
+
+      <article class="project" id="p-firesense">
+        <div>
+          <h3>FireSense</h3>
+          <p class="for">NASA Space Apps · remote sensing</p>
+          <p class="what">FireSense combines NASA FIRMS MODIS and VIIRS fire detections into one consistent weekly record for Bangladesh and Punjab–Haryana–Delhi. It expresses older MODIS-era activity in VIIRS terms, with uncertainty bands, unusual-period flags, weather associations and an outlook.</p>
+          <div class="links">
+            <a class="btn demo" href="https://nasa-space-app-e6vz.onrender.com">Open the live demo</a>
+            <a class="btn" href="https://github.com/sheikh2583/NASA-Space-App-Hackathon">Read the code</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Built with</dt><dd>Python, FastAPI, React, Vite, CUDA</dd>
+          <dt>Data</dt><dd>NASA FIRMS MODIS and VIIRS detections, weather data</dd>
+          <dt>Process</dt><dd>Six workstreams with API contracts and scientific checks before release</dd>
+        </dl>
+      </article>
+
+      <article class="project" id="p-chaser">
+        <div>
+          <h3>Chaser</h3>
+          <p class="for">PayPal AI Hackathon · AI agents</p>
+          <p class="what">Chaser is an AI collections agent for freelancers. It follows up on overdue PayPal invoices, proposes payment plans within limits the owner sets, issues installment invoices, and records every decision. The language model can propose an action, but only validated tools and policy code can carry it out.</p>
+          <div class="links">
+            <a class="btn demo" href="https://paypal-ai-hackathon-9tkr.onrender.com">Open the live demo</a>
+            <a class="btn" href="https://github.com/sheikh2583/Paypal-AI-Hackathon">Read the code</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Built with</dt><dd>Next.js, TypeScript, Zod, PayPal Invoicing v2</dd>
+          <dt>Safety</dt><dd>Policy limits, owner approvals, audit log, guardrail test suite</dd>
+          <dt>Extras</dt><dd>Client portal, webhooks, Better Auth, Resend alerts, GitHub Actions autopilot</dd>
+        </dl>
+      </article>
+
+      <article class="project" id="p-dhoa">
+        <div>
+          <h3>Dhoa</h3>
+          <p class="for">Hack for Humanity Bangladesh, Round 2 · computer vision</p>
+          <p class="what">Dhoa finds brick-kiln candidates in Sentinel-2 satellite imagery and checks them against mapped siting rules. It ranks them by screening priority and shows them on a review map, with PDF reports and a CSV queue for field teams. It is designed as advisory screening, not enforcement.</p>
+          <div class="links">
+            <a class="btn" href="https://github.com/sheikh2583/Hack-For-Humanity">Read the code</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Built with</dt><dd>Ultralytics YOLOv8 oriented boxes, Earth Engine, Streamlit</dd>
+          <dt>Scale</dt><dd>2,150 candidates across five pilot districts</dd>
+          <dt>Started as</dt><dd><a href="https://github.com/sheikh2583/AIUB-Hackathon">KilnWatch BD</a></dd>
+        </dl>
+      </article>
+
+      <article class="project" id="p-musafir">
+        <div>
+          <h3>Musafir</h3>
+          <p class="for">Mobile app · offline-first</p>
+          <p class="what">Musafir is an Islamic learning app that works without a connection. It includes the full Quran in Arabic and English, 33,511 hadiths across six collections, prayer times with a live countdown, a Qibla compass, and a Hifz memorization workflow in progress.</p>
+          <div class="links">
+            <a class="btn" href="https://github.com/sheikh2583/Musafir-3.2">Read the code</a>
+            <a class="btn" href="https://github.com/sheikh2583/Musafir">See the earlier version</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Built with</dt><dd>React Native, Expo Router, SQLite</dd>
+          <dt>Content</dt><dd>114 surahs, 6,236 ayahs, 70 verified duas</dd>
+          <dt>Earlier</dt><dd>Express, MongoDB and a LangChain search backend</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section aria-labelledby="more-title">
+      <h2 class="sec-title" id="more-title">More projects</h2>
+      <ul class="more">
+        <li><a href="https://github.com/sheikh2583/EZ-E-Commerce">EZ-E-Commerce</a><p>A Django and PostgreSQL storefront with staff roles, health checks and a deployment runbook.</p></li>
+        <li><a href="https://github.com/sheikh2583/Streaming-Service-Rabbithole">Openwave</a><p>A minimal, self-hostable live-TV player for public HLS broadcasts.</p></li>
+        <li><a href="https://github.com/sheikh2583/LCT-Hackathon-AIUB-AI-Fest-MVP">Ezassist AI Workforce</a><p>An interactive prototype of human-supervised AI workers for civic and climate problems.</p></li>
+        <li><a href="https://github.com/sheikh2583/vpl-loop-backend">Loop</a><p>An AI email reply assistant with a Spring Boot backend, React frontend and browser extensions.</p></li>
+        <li><a href="https://github.com/sheikh2583/XSS">XSS, vulnerable vs secure</a><p>Reflected, stored and DOM-based XSS, each shown next to its fix.</p></li>
+        <li><a href="https://github.com/sheikh2583/CP">Competitive programming</a><p>My C++ solutions to CSES and Codeforces problems.</p></li>
+        <li><a href="https://github.com/sheikh2583/javafx-maven-template">JavaFX Maven template</a><p>A clean starter template for JavaFX 17 projects.</p></li>
+        <li><a href="https://github.com/sheikh2583/Bureau-of-Halls-">Bureau of Halls</a><p>A relational database design for a simulated micro-nation.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="stack-title">
+      <h2 class="sec-title" id="stack-title">Tools I use</h2>
+      <div class="stack">
+        <div><h3>Systems</h3><p>C, C++, QNX Neutrino, kernel tracing, Makefiles, Linux and WSL</p></div>
+        <div><h3>Data and ML</h3><p>Python, Ultralytics YOLO, CUDA, Earth Engine, Sentinel-2, NASA FIRMS, Jupyter</p></div>
+        <div><h3>Web and APIs</h3><p>TypeScript, Next.js, React, FastAPI, Django, Express, Spring Boot, PostgreSQL, MongoDB</p></div>
+        <div><h3>Mobile and shipping</h3><p>React Native, Expo, Docker, Render, GitHub Actions</p></div>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Have a hard problem that needs proof?</h2>
+      <p>I'm open to internships, research roles and hackathon teams. The fastest way to reach me is on <a href="https://github.com/sheikh2583">GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Sheikh Mosheul Akbar. Built by hand and hosted on GitHub Pages.</footer>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var START = Date.UTC(2026,2,1), END = Date.UTC(2027,0,1), SPAN = END - START;
+  function pct(d){var p=d.split('-');return ((Date.UTC(+p[0],+p[1]-1,+p[2]) - START) / SPAN * 100);}
+  // first commit, last commit, live demo, anchor
+  var lanes = [
+    ['Musafir',     '2026-03-08','2026-08-06',0,'p-musafir'],
+    ['Ezassist',    '2026-09-23','2026-09-24',0,'more-title'],
+    ['Dhoa',        '2026-09-29','2026-10-28',0,'p-dhoa'],
+    ['Openwave',    '2026-10-27','2026-10-28',0,'more-title'],
+    ['FireSense',   '2026-11-01','2026-12-18',1,'p-firesense'],
+    ['Chaser',      '2026-11-02','2026-11-13',1,'p-chaser'],
+    ['EZ-E-Commerce','2026-11-04','2026-11-17',0,'more-title'],
+    ['TraceLens',   '2026-11-13','2026-12-11',1,'p-tracelens']
+  ];
+  var months = ['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var mEl = document.getElementById('months'), gEl = document.getElementById('grid'), lEl = document.getElementById('lanes');
+  months.forEach(function(m,i){
+    var x = pct('2026-' + String(i+3).padStart(2,'0') + '-01');
+    var s = document.createElement('span'); s.className='m'; s.textContent=m;
+    s.style.left = (x + 100/20) + '%'; mEl.appendChild(s);
+    var g = document.createElement('i'); g.style.left = x + '%'; gEl.appendChild(g);
+  });
+  lanes.forEach(function(l,i){
+    var a = document.createElement('a'); a.className='lane'; a.href='#'+l[4];
+    a.setAttribute('aria-label', l[0] + ', ' + l[1] + ' to ' + l[2] + (l[3] ? ', live demo online' : ''));
+    var n = document.createElement('span'); n.className='name'; n.textContent=l[0];
+    var t = document.createElement('span'); t.className='track';
+    var x1 = pct(l[1]), x2 = pct(l[2]);
+    var b = document.createElement('span'); b.className='bar'; b.style.setProperty('--i', i);
+    b.style.left = x1 + '%'; b.style.width = Math.max(x2 - x1, 0.6) + '%'; t.appendChild(b);
+    if (l[3]) { var d = document.createElement('span'); d.className='live'; d.style.setProperty('--i', i); d.style.left = 'calc(' + x2 + '% + 14px)'; t.appendChild(d); }
+    a.appendChild(n); a.appendChild(t); lEl.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
