@@ -105,6 +105,7 @@ section{padding:5rem 0 1rem}
 .fig{margin:0}
 .fig img{border-radius:6px;border:1px solid var(--rule);background:#fff}
 .fig.pixel img{image-rendering:pixelated;width:100%;max-width:22rem}
+.fig + .facts{margin-top:1.75rem}
 .fig figcaption{font-size:.9rem;color:var(--slate);margin-top:.6rem;max-width:26rem}
 .facts{font-family:var(--display);font-size:.95rem;margin:0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.25rem;align-content:start}
 .facts dt{color:var(--slate)}
@@ -295,11 +296,17 @@ footer{padding:2rem 0 3rem;font-family:var(--display);font-size:.85rem;color:var
             <p class="wake">First load can take about a minute.</p>
           </div>
         </div>
-        <dl class="facts">
-          <dt>Built with</dt><dd>Python 3.11 standard library, C, QNX 8.0</dd>
-          <dt>Runs on</dt><dd>A laptop, using a QNX scheduler model with 16 bug scenarios</dd>
-          <dt>Also</dt><dd><a href="https://devpost.com/software/tracelens-0mwszt">Devpost entry</a></dd>
-        </dl>
+        <div>
+          <figure class="fig">
+            <img src="img/tracelens.jpg" width="1200" height="1003" alt="A TraceLens finding: a high-priority control thread blocked 5.36 ms on a semaphore held by a low-priority logger, shown on a three-thread timeline, with the automatic fix of replacing the semaphore with a priority-inheriting mutex." loading="lazy">
+            <figcaption>TraceLens explaining a priority inversion it found in a real QNX 8.0 trace, and the fix it applied.</figcaption>
+          </figure>
+          <dl class="facts">
+            <dt>Built with</dt><dd>Python 3.11 standard library, C, QNX 8.0</dd>
+            <dt>Runs on</dt><dd>A laptop, using a QNX scheduler model with 16 bug scenarios</dd>
+            <dt>Also</dt><dd><a href="https://devpost.com/software/tracelens-0mwszt">Devpost entry</a></dd>
+          </dl>
+        </div>
       </article>
 
       <article class="project" id="p-chaser">
@@ -330,10 +337,16 @@ footer{padding:2rem 0 3rem;font-family:var(--display);font-size:.85rem;color:var
             <p class="wake">First load can take about a minute.</p>
           </div>
         </div>
-        <dl class="facts">
-          <dt>Built with</dt><dd>Python, FastAPI, React, Vite, CUDA</dd>
-          <dt>Data</dt><dd>NASA FIRMS MODIS and VIIRS detections, weather data</dd>
-        </dl>
+        <div>
+          <figure class="fig">
+            <img src="img/firesense.jpg" width="1400" height="1376" alt="FireSense exploring Dhaka division: a map with the division outlined, its current status marked usual, its dry burning season from December to April, and a weekly burning calendar from 2000 to 2026." loading="lazy">
+            <figcaption>FireSense on Dhaka division: weekly fire activity since 2000. Map © OpenStreetMap contributors.</figcaption>
+          </figure>
+          <dl class="facts">
+            <dt>Built with</dt><dd>Python, FastAPI, React, Vite, CUDA</dd>
+            <dt>Data</dt><dd>NASA FIRMS MODIS and VIIRS detections, weather data</dd>
+          </dl>
+        </div>
       </article>
 
       <article class="project" id="p-dhoa">
