@@ -1,3 +1,13 @@
 # sheikh2583.github.io
 
-Source for my portfolio at **https://sheikh2583.github.io**. It's a single static HTML file served by GitHub Pages, with no build step.
+The portfolio of Sheikh Mosheul Akbar: machine-learning research and the systems built around it.
+
+**[Visit the site](https://sheikh2583.github.io)**
+
+![Portfolio preview](og.png)
+
+The site is one static HTML page with its images, served by GitHub Pages. To preview it locally, open `index.html` in a browser.
+
+## Licence
+
+[MIT](LICENSE)
